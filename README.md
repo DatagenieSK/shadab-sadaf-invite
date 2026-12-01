@@ -3,6 +3,7 @@
 Static site (HTML, CSS and vanilla JS). No build step.
 Live: https://datageniesk.github.io/shadab-sadaf-invite/
 
+gcb
 ## Files
 - `index.html`: the whole invitation (styles and scripts are inside)
 - `assets/groom.webp`, `assets/bride.webp`: the couple
@@ -14,7 +15,7 @@ Live: https://datageniesk.github.io/shadab-sadaf-invite/
 ## Publish (first time)
 1. Create a public repo named `shadab-sadaf-invite` on GitHub.
 2. Upload everything in this folder to the root of the repo (include `.nojekyll`).
-3. Settings > Pages > Build and deployment > Deploy from a branch > `main` / `(root)` > Save.
+3. Settings > Pagges > Build and deployment > Deploy from a branch > `main` / `(root)` > Save.
 4. Wait 1 to 2 minutes, then open the live link above.
 
 ## Update
