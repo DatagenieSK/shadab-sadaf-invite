@@ -1338,6 +1338,70 @@
       transform: rotateY(-100deg)
     }
 
+    .gift-card {
+      position: relative;
+      max-width: 660px;
+      margin: 0 auto;
+      padding: 2.8rem 2rem;
+      border: 1px solid #d4af6999;
+      background: radial-gradient(circle at 50% 0%, #8a234655, transparent 70%), linear-gradient(160deg, #701c3888, #3a0b1d99);
+      box-shadow: 0 18px 46px #00000055, inset 0 0 40px #2a091666;
+      overflow: hidden
+    }
+
+    .gift-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 40%, #d4af6940 50%, transparent 60%) 200% 0/250% 100%;
+      animation: edge 7s linear infinite;
+      pointer-events: none
+    }
+
+    .gift-card::after {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px solid #d4af6944;
+      pointer-events: none
+    }
+
+    .gift-card>* {
+      position: relative;
+      z-index: 1
+    }
+
+    .gift-card h2 {
+      margin: 0
+    }
+
+    .gift-copy {
+      max-width: 520px;
+      margin: .8rem auto 0;
+      font-size: 1.22rem;
+      line-height: 1.7;
+      color: var(--i)
+    }
+
+    .gift-pill {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: .45rem 1.35rem;
+      border: 1px solid #d4af6999;
+      border-radius: 99px;
+      background: #4a102599;
+      font: 600 .88rem var(--cin);
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--g)
+    }
+
+    @media(max-width:600px) {
+      .gift-card {
+        padding: 2.2rem 1.25rem
+      }
+    }
+
     @keyframes up {
       to {
         opacity: 1;
@@ -1539,10 +1603,12 @@
       </div>
     </section>
     <section class="sec rv" aria-label="No gifts">
-      <h2>Your Presence Is Our Gift</h2>
-      <div class="orn" aria-hidden="true">&#10086;</div>
-      <p class="tr" style="max-width:540px;margin:.8rem auto 0;font-size:1.2rem;line-height:1.7">Your prayers,
-        blessings, and presence at our celebration are all we ask for &mdash; kindly, no gifts please.</p>
+      <div class="gift-card">
+        <h2 class="gt">Your Presence Is Our Gift</h2>
+        <div class="orn" aria-hidden="true">&#10086;</div>
+        <p class="tr gift-copy">Your prayers, blessings, and presence at our celebration are all we ask for.</p>
+        <p class="gift-pill">Kindly, No Gifts Please</p>
+      </div>
     </section>
   </main>
 
