@@ -1408,6 +1408,55 @@
         transform: none
       }
     }
+
+    .snd {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 35;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--g);
+      background: rgba(74, 16, 37, .85);
+      backdrop-filter: blur(6px);
+      color: var(--c);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 18px #0008;
+      transition: background .3s, box-shadow .3s, transform .2s
+    }
+
+    .snd:hover {
+      background: var(--b);
+      transform: scale(1.06)
+    }
+
+    .snd.on {
+      box-shadow: 0 0 20px #d4af6966, 0 4px 18px #0008
+    }
+
+    .snd svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .snd .sw {
+      display: none
+    }
+
+    .snd.on .sw {
+      display: block
+    }
+
+    .snd.on .sx {
+      display: none
+    }
   </style>
 </head>
 
@@ -1640,6 +1689,15 @@
     </svg>
   </footer>
 
+  <audio id="bgm" src="quran.mp3" loop preload="auto"></audio>
+  <button class="snd" id="snd" type="button" aria-label="Play sound" aria-pressed="false" title="Toggle sound">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" />
+      <path class="sw" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+      <path class="sx" d="M16 9l5 6M21 9l-5 6" />
+    </svg>
+  </button>
+
   <script>
     (function () {
       var $ = function (s) { return document.querySelector(s) },
@@ -1653,7 +1711,7 @@
       T(function () { loader.classList.add('off'); es.classList.remove('off'); $('#open').focus({ preventScroll: true }) }, 2500);
 
       function open() {
-        if (opened) return; opened = true; env.classList.add('open'); $('#open').disabled = true; T(burst, 900);
+        if (opened) return; opened = true; startBgm(); env.classList.add('open'); $('#open').disabled = true; T(burst, 900);
         T(function () {
           window.scrollTo(0, 0);
           if (rm) { es.classList.add('off'); document.body.classList.remove('lock'); main.classList.add('show'); startParticles(); wOk = true; walkGo(); if (fwP) launchFW(); return }
@@ -1664,6 +1722,39 @@
       }
       $('#open').addEventListener('click', open);
       env.addEventListener('click', open);
+
+      // background Quran recitation (starts on first user interaction)
+      var bgm = $('#bgm'), snd = $('#snd'), userMuted = false;
+      bgm.volume = 0.45;
+      function syncSnd() {
+        var on = !bgm.paused && !bgm.muted;
+        snd.classList.toggle('on', on);
+        snd.setAttribute('aria-pressed', on ? 'true' : 'false');
+        snd.setAttribute('aria-label', on ? 'Mute sound' : 'Play sound');
+      }
+      function startBgm() {
+        if (userMuted || !bgm.paused) return;
+        bgm.play().then(syncSnd).catch(function () {});
+      }
+      ['pointerdown', 'keydown'].forEach(function (ev) {
+        addEventListener(ev, function firstTap(e) {
+          if (e.target && e.target.closest && e.target.closest('#snd')) return;
+          startBgm();
+          if (!bgm.paused) removeEventListener(ev, firstTap, true);
+        }, { capture: true, passive: true });
+      });
+      snd.addEventListener('click', function () {
+        if (bgm.paused) {
+          userMuted = false;
+          bgm.play().then(syncSnd).catch(function () {});
+        } else {
+          userMuted = true;
+          bgm.pause();
+          syncSnd();
+        }
+      });
+      bgm.addEventListener('play', syncSnd);
+      bgm.addEventListener('pause', syncSnd);
 
       // mouse parallax on couple
       var st = $('#stage'), hero = $('#hero');
