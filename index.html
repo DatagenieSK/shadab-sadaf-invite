@@ -1722,39 +1722,7 @@
       $('#open').addEventListener('click', open);
       env.addEventListener('click', open);
 
-      // background Quran recitation (starts on first user interaction)
-      var bgm = $('#bgm'), snd = $('#snd'), userMuted = false;
-      bgm.volume = 0.45;
-      function syncSnd() {
-        var on = !bgm.paused && !bgm.muted;
-        snd.classList.toggle('on', on);
-        snd.setAttribute('aria-pressed', on ? 'true' : 'false');
-        snd.setAttribute('aria-label', on ? 'Mute sound' : 'Play sound');
-      }
-      function startBgm() {
-        if (userMuted || !bgm.paused) return;
-        bgm.play().then(syncSnd).catch(function () {});
-      }
-      ['pointerdown', 'keydown'].forEach(function (ev) {
-        addEventListener(ev, function firstTap(e) {
-          if (e.target && e.target.closest && e.target.closest('#snd')) return;
-          startBgm();
-          if (!bgm.paused) removeEventListener(ev, firstTap, true);
-        }, { capture: true, passive: true });
-      });
-      snd.addEventListener('click', function () {
-        if (bgm.paused) {
-          userMuted = false;
-          bgm.play().then(syncSnd).catch(function () {});
-        } else {
-          userMuted = true;
-          bgm.pause();
-          syncSnd();
-        }
-      });
-      bgm.addEventListener('play', syncSnd);
-      bgm.addEventListener('pause', syncSnd);
-
+    
       // mouse parallax on couple
       var st = $('#stage'), hero = $('#hero');
       if (!rm) {
