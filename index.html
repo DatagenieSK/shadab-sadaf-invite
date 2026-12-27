@@ -1409,54 +1409,6 @@
       }
     }
 
-    .snd {
-      position: fixed;
-      right: max(1rem, env(safe-area-inset-right));
-      bottom: max(1rem, env(safe-area-inset-bottom));
-      z-index: 35;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--g);
-      background: rgba(74, 16, 37, .85);
-      backdrop-filter: blur(6px);
-      color: var(--c);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 4px 18px #0008;
-      transition: background .3s, box-shadow .3s, transform .2s
-    }
-
-    .snd:hover {
-      background: var(--b);
-      transform: scale(1.06)
-    }
-
-    .snd.on {
-      box-shadow: 0 0 20px #d4af6966, 0 4px 18px #0008
-    }
-
-    .snd svg {
-      width: 20px;
-      height: 20px;
-      fill: none;
-      stroke: currentColor;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round
-    }
-
-    .snd .sw {
-      display: none
-    }
-
-    .snd.on .sw {
-      display: block
-    }
-
-    .snd.on .sx {
-      display: none
-    }
   </style>
 </head>
 
@@ -1703,7 +1655,7 @@
       T(function () { loader.classList.add('off'); es.classList.remove('off'); $('#open').focus({ preventScroll: true }) }, 2500);
 
       function open() {
-        if (opened) return; opened = true; startBgm(); env.classList.add('open'); $('#open').disabled = true; T(burst, 900);
+        if (opened) return; opened = true; env.classList.add('open'); $('#open').disabled = true; T(burst, 900);
         T(function () {
           window.scrollTo(0, 0);
           if (rm) { es.classList.add('off'); document.body.classList.remove('lock'); main.classList.add('show'); startParticles(); wOk = true; walkGo(); if (fwP) launchFW(); return }
@@ -1758,12 +1710,6 @@
       }
       addEventListener('resize', function () { if (run) size() });
       var pr = $('#prog'); addEventListener('scroll', function () { var h = document.documentElement; var p = Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - innerHeight)); pr.style.transform = 'scaleX(' + p + ')'; skyU(p) }, { passive: true });
-      $('#share').addEventListener('click', function () {
-        var d = { title: 'Shadab & Sadaf | Wedding Reception', text: 'You are cordially invited to the wedding reception of Md Shadab & Sadaf Tasneem.', url: base };
-        if (navigator.share) { navigator.share(d).catch(function () { }) }
-        else if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(base).then(function () { toast.textContent = 'Invitation link copied.'; setTimeout(function () { toast.textContent = '' }, 2500) }) }
-        else { toast.textContent = 'Copy the link from your browser address bar to share.'; setTimeout(function () { toast.textContent = '' }, 3500) }
-      });
       var fwP = /[?&]fireworks/.test(location.search), tg = new Date('2027-03-21T20:00:00+05:30').getTime(), cn = document.querySelectorAll('#cd b');
       function tick() {
         var d = tg - Date.now();
@@ -1772,7 +1718,6 @@
         cn.forEach(function (n, i) { n.textContent = String(v[i]).padStart(2, '0') })
       }
       if (!tick()) { var ti = setInterval(function () { if (tick()) clearInterval(ti) }, 1000) }
-      var base = location.href.split(/[?#]/)[0];
       // personal guest greeting
       var gp = (new URLSearchParams(location.search).get('guest') || '').trim().slice(0, 40);
       if (gp) { var dr = $('#dear'); dr.textContent = 'Dear ' + gp; dr.hidden = false }
@@ -1860,42 +1805,6 @@
         setTimeout(function () { r.remove(); pill(t) }, rm ? 300 : 4200);
         dv.push(t); dv = dv.slice(-5); try { localStorage.setItem(dk, JSON.stringify(dv)) } catch (e) { }
         i.value = ''
-      });
-      // share image (canvas)
-      function li(u) { return new Promise(function (r) { var m = new Image(); m.onload = function () { r(m) }; m.onerror = function () { r(null) }; m.src = u }) }
-      $('#card').addEventListener('click', async function () {
-        var c = document.createElement('canvas'); c.width = 1080; c.height = 1920; var x = c.getContext('2d');
-        try { await Promise.all([document.fonts.load('80px "Great Vibes"'), document.fonts.load('30px Cinzel')]) } catch (e) { }
-        var g = x.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#701C38'); g.addColorStop(1, '#4A1025'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
-        x.strokeStyle = '#D4AF69'; x.lineWidth = 4; x.strokeRect(40, 40, 1000, 1840); x.lineWidth = 1.5; x.strokeRect(62, 62, 956, 1796);
-        x.textAlign = 'center'; x.fillStyle = '#E8D5A5';
-        if ('letterSpacing' in x) x.letterSpacing = '7px';
-        x.font = '34px Cinzel,serif'; x.fillText('YOU ARE CORDIALLY INVITED', 540, 160);
-        x.save(); x.beginPath(); x.moveTo(110, 1180); x.lineTo(110, 655); x.arc(540, 655, 430, Math.PI, 0); x.lineTo(970, 1180); x.closePath();
-        var pg = x.createRadialGradient(540, 1100, 0, 540, 1100, 700); pg.addColorStop(0, '#fff'); pg.addColorStop(.5, '#FFF9EF'); pg.addColorStop(1, '#E8D5A5');
-        x.fillStyle = pg; x.fill(); x.clip();
-        if (location.protocol !== 'file:') {
-          var im = await Promise.all([li('assets/groom.webp'), li('assets/bride.webp')]);
-          x.globalCompositeOperation = 'multiply';
-          if (im[0]) x.drawImage(im[0], 60, 1180 - 750, 560, 750);
-          if (im[1]) x.drawImage(im[1], 470, 1180 - 750, 560, 750);
-        }
-        x.restore(); x.strokeStyle = '#D4AF69'; x.lineWidth = 3;
-        x.beginPath(); x.moveTo(110, 1180); x.lineTo(110, 655); x.arc(540, 655, 430, Math.PI, 0); x.lineTo(970, 1180); x.stroke();
-        if ('letterSpacing' in x) x.letterSpacing = '0px';
-        x.fillStyle = '#E8D5A5'; x.font = '150px "Great Vibes",cursive'; x.fillText('Md Shadab', 540, 1355);
-        x.fillStyle = '#D4AF69'; x.font = 'italic 70px "Cormorant Garamond",serif'; x.fillText('&', 540, 1430);
-        x.fillStyle = '#E8D5A5'; x.font = '150px "Great Vibes",cursive'; x.fillText('Sadaf Tasneem', 540, 1570);
-        if ('letterSpacing' in x) x.letterSpacing = '5px';
-        x.font = '38px Cinzel,serif'; x.fillText('WEDDING RECEPTION', 540, 1675);
-        x.font = '32px Cinzel,serif'; x.fillText('SUNDAY, 21 MARCH 2027 | 8:00 PM', 540, 1740);
-        x.font = '30px Cinzel,serif'; x.fillText('JANNAT BANQUET, RIPPON STREET, KOLKATA', 540, 1800);
-        c.toBlob(function (b) {
-          if (!b) { toast.textContent = 'Could not create the image.'; return }
-          var f = new File([b], 'shadab-sadaf-invitation.png', { type: 'image/png' });
-          if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: 'Shadab & Sadaf' }).catch(function () { }) }
-          else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); toast.textContent = 'Share image downloaded.'; setTimeout(function () { toast.textContent = '' }, 2500) }
-        }, 'image/png')
       });
     })();
   </script>
